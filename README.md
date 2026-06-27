@@ -16,7 +16,7 @@ Boiling is a complex phenomenon to model and to validate. It is one of the most 
 
 ## OpenFOAM v2506 Compatibility Updates
 
-This solver was originally written for OpenFOAM v1806. It has been thoroughly refactored and ported to be fully compatible with the modern **OpenFOAM v2506** API. Key updates include:
+This solver was originally written by [Milad Bagheri](https://github.com/MiladBagheri/Numerical-Simulation-of-Boiling-Regimes) for OpenFOAM v1806. It has been thoroughly refactored and ported to be fully compatible with the modern **OpenFOAM v2506** API. Key updates include:
 
 - **MULES API Update**: Replaced hardcoded `1` and `0` arguments with `oneField()` and `zeroField()` in implicit/explicit MULES solver calls. Added support for `alphaPhi10` caching.
 - **Modernized Dictionaries**: Upgraded legacy `lookup()` and `readLabel()` methods to the modern `get<Type>()` and `readEntry()` syntaxes. Replaced `min(max())` with `clamp()`.
