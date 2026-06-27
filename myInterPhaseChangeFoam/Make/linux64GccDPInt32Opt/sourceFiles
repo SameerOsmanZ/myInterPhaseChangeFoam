@@ -1,0 +1,9 @@
+SOURCE = \
+myInterPhaseChangeFoam.C \
+phaseChangeTwoPhaseMixtures/phaseChangeTwoPhaseMixture/phaseChangeTwoPhaseMixture.C \
+phaseChangeTwoPhaseMixtures/phaseChangeTwoPhaseMixture/phaseChangeTwoPhaseMixtureNew.C \
+phaseChangeTwoPhaseMixtures/Kunz/Kunz.C \
+phaseChangeTwoPhaseMixtures/Merkle/Merkle.C \
+phaseChangeTwoPhaseMixtures/SchnerrSauer/SchnerrSauer.C \
+
+# sources

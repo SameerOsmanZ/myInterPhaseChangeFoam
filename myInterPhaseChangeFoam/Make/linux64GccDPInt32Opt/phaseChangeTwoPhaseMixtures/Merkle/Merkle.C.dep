@@ -1,0 +1,7 @@
+$(OBJECTS_DIR)/phaseChangeTwoPhaseMixtures/Merkle/Merkle.C.dep: \
+phaseChangeTwoPhaseMixtures/Merkle/Merkle.C \
+phaseChangeTwoPhaseMixtures/Merkle/Merkle.H \
+phaseChangeTwoPhaseMixtures/lnInclude/phaseChangeTwoPhaseMixture.H \
+$(WM_PROJECT_DIR)/src/OpenFOAM/lnInclude/addToRunTimeSelectionTable.H \
+
+#END

@@ -1,0 +1,56 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  6
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSchemes;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+ddtSchemes
+{
+    default             Euler;
+}
+
+interpolationSchemes
+{
+    default             linear;
+}
+
+divSchemes
+{
+    default             none;
+    div(rhoPhi,U)       Gauss linearUpwind grad(U);
+    div(phi,omega)      Gauss linearUpwind grad(omega);
+    div(phi,k)          Gauss linearUpwind grad(k);
+    div(phi,alpha)      Gauss vanLeer;
+    div(phirb,alpha)    Gauss interfaceCompression;
+    div(((rho*nuEff)*dev2(T(grad(U))))) Gauss linear;
+    div(phi,T) 		Gauss upwind;
+}
+
+gradSchemes
+{
+    default             Gauss linear;
+}
+
+laplacianSchemes
+{
+    default             Gauss linear limited 0.5;
+    laplacian(DT,T) 	Gauss linear corrected;
+}
+
+snGradSchemes
+{
+    default             limited corrected 0.5;
+}
+
+
+// ************************************************************************* //

@@ -1,0 +1,80 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v3.0+                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      sample;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+type sets;
+libs            ("libsampling.so");
+
+interpolationScheme cellPoint;
+
+setFormat       raw;
+
+sets
+(
+    meshStudy				//Name of the folder
+    {
+        type    lineUniform;
+        axis    x;
+        start   (0.0021 0.0255 0.0255);
+        end     (0.051 0.0255 0.0255);
+        nPoints 100;			//Resolution
+    }
+    /*second				//Name of the folder
+    {
+        type    uniform;
+        axis    y;
+        start   (1.855 0 0);
+        end     (1.855 0.03 0);
+        nPoints 100;			//Resolution
+    }
+    third				//Name of the folder
+    {
+        type    uniform;
+        axis    y;
+        start   (1.955 0 0);
+        end     (1.955 0.03 0);
+        nPoints 100;			//Resolution
+    }
+    forth				//Name of the folder
+    {
+        type    uniform;
+        axis    y;
+        start   (2.855 0 0);
+        end     (2.855 0.03 0);
+        nPoints 100;			//Resolution
+    }
+    fifth				//Name of the folder
+    {
+        type    uniform;
+        axis    y;
+        start   (2.955 0 0);
+        end     (2.955 0.03 0);
+        nPoints 100;			//Resolution
+    }*/
+);
+
+fields          
+(
+T
+U
+p_rgh
+alpha.water
+p
+pSat
+); //which field do you wanna samle velocity,pressure or etc
+
+
+// ************************************************************************* //

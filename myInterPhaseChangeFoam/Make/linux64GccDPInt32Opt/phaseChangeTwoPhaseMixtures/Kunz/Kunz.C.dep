@@ -1,0 +1,7 @@
+$(OBJECTS_DIR)/phaseChangeTwoPhaseMixtures/Kunz/Kunz.C.dep: \
+phaseChangeTwoPhaseMixtures/Kunz/Kunz.C \
+phaseChangeTwoPhaseMixtures/Kunz/Kunz.H \
+phaseChangeTwoPhaseMixtures/lnInclude/phaseChangeTwoPhaseMixture.H \
+$(WM_PROJECT_DIR)/src/OpenFOAM/lnInclude/addToRunTimeSelectionTable.H \
+
+#END

@@ -1,0 +1,65 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  6
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      transportProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+phases (water vapour);
+
+phaseChangeTwoPhaseMixture Kunz; //Merkle or SchnerrSauer or Kunz
+
+
+sigma           0.0589;//Surface tension
+
+DT 		DT [0 2 -1 0 0 0 0] 0.000023;//Thermal diffusivity calculated from k/rho*Cp
+
+water
+{
+    transportModel  Newtonian;
+    nu              9e-07;
+    rho             1000;
+}
+
+vapour
+{
+    transportModel  Newtonian;
+    nu              4.273e-04;
+    rho             0.02308;
+}
+
+KunzCoeffs
+{
+    UInf            1;   	//Mean free stream velocity. Normally approximated as inlet velocity.
+    tInf            0.1; 	//Time empirical constant tInf=characteristicLength/UInf 
+    Cc              0.9;	//Condensation coefficient-Experimentally determined
+    Cv              0.9;	//Vaporization coefficient-Experimentally determined
+}
+
+MerkleCoeffs
+{
+    UInf            20.0;
+    tInf            0.005;
+    Cc              80;
+    Cv              1e-03;
+}
+
+SchnerrSauerCoeffs
+{
+    n               1.6e+13;
+    dNuc            2.0e-06;
+    Cc              5;
+    Cv              5;
+}
+
+
+// ************************************************************************* //
